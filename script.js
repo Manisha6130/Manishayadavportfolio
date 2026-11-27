@@ -129,22 +129,33 @@
     header.classList.toggle("is-scrolled", window.scrollY > 8);
   }, { passive: true });
 
+  const localNavLinks = navLinks.filter((link) => new URL(link.href).pathname === window.location.pathname);
   const sectionLinks = new Map(
-    navLinks.map((link) => [link.hash.slice(1), link])
+    localNavLinks.map((link) => [link.hash.slice(1), link])
   );
   const sections = [...sectionLinks.keys()]
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
+  const visibleSections = new Map();
   const sectionObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      sectionLinks.forEach((link) => link.removeAttribute("aria-current"));
-      sectionLinks.get(entry.target.id)?.setAttribute("aria-current", "location");
+      if (entry.isIntersecting) visibleSections.set(entry.target.id, entry.intersectionRatio);
+      else visibleSections.delete(entry.target.id);
     });
+    sectionLinks.forEach((link) => link.removeAttribute("aria-current"));
+    if (window.scrollY <= 8) return;
+    const active = [...visibleSections.entries()].sort((a, b) => b[1] - a[1])[0];
+    if (active) sectionLinks.get(active[0])?.setAttribute("aria-current", "location");
   }, {
-    rootMargin: "-25% 0px -65% 0px",
-    threshold: 0
+    rootMargin: "0px",
+    threshold: [0, 0.15, 0.35, 0.6]
   });
   sections.forEach((section) => sectionObserver.observe(section));
+
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 8) return;
+    visibleSections.clear();
+    sectionLinks.forEach((link) => link.removeAttribute("aria-current"));
+  }, { passive: true });
 })();
