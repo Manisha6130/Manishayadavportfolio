@@ -459,6 +459,18 @@ h1 {
   font-size: 13px;
 }
 
+.hero .proof-strip p strong {
+  font-weight: 700;
+}
+
+.hero .proof-strip .stat-accent {
+  display: inline;
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.72em;
+  vertical-align: 0.12em;
+}
+
 .proof-strip p + p {
   border-top: 1px solid rgb(216 200 174 / 65%);
 }
@@ -624,6 +636,9 @@ h1 {
 }
 
 .tools-section {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
   padding-top: 24px;
   border-top: 1px solid rgb(216 200 174 / 80%);
 }
@@ -950,11 +965,11 @@ h1 {
   .morjim-proof-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .yaar-proof-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tosi-proof-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .stats-grid.mumbai-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .stats-grid.morjim-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .stats-grid.yaar-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .stats-grid.mumbai-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .stats-grid.morjim-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .stats-grid.yaar-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .stats-grid.tosi-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .stats-grid.overall-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .stats-grid.overall-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .overall-proof-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .overall-proof-grid .proof-item img { height: 220px; }
   .project-card { height: 100%; }
@@ -1051,5 +1066,26 @@ h1 {
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
+  }
+}
+
+
+
+.stat-value .stat-accent { color: var(--accent); font-size: 0.72em; vertical-align: 0.12em; }
+.proof-strip .stat-accent { display: inline; margin: 0; color: var(--accent); font-size: 0.72em; vertical-align: 0.12em; }
+.proof-strip .currency-symbol { font-family: "Segoe UI Symbol", "Arial Unicode MS", sans-serif; }
+
+@media (max-width: 767px) {
+  .stats-grid.mumbai-stats .stat-card:nth-child(3),
+  .stats-grid.morjim-stats .stat-card:nth-child(3),
+  .stats-grid.yaar-stats .stat-card:nth-child(3) {
+    grid-column: 1 / -1;
+    width: calc((100% - 16px) / 2);
+    justify-self: center;
+  }
+  .stats-grid.overall-stats .stat-card:nth-child(3) {
+    grid-column: 1 / -1;
+    width: calc((100% - 16px) / 2);
+    justify-self: center;
   }
 }

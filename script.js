@@ -45,8 +45,8 @@
   }
   document.querySelectorAll("[data-email-cta]").forEach((link) => {
     setLink(link, email
-      ? `mailto:${email}?subject=${encodeURIComponent("Let's work together")}&body=${encodeURIComponent("Hi Manisha,\\n\\nI'd like to discuss a project with you.")}`
-      : "");
+      ? `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${encodeURIComponent("Portfolio inquiry")}`
+      : "", { newTab: true });
   });
 
   const whatsappNumber = config.whatsappNumber.trim().replace(/\D/g, "");
@@ -78,7 +78,7 @@
       },
       {
         "@type": "ProfessionalService",
-        name: "Manisha Yadav — Performance Marketing & Content",
+        name: "Manisha Yadav - Performance Marketing & Content",
         areaServed: "Mumbai",
         email: email ? `mailto:${email}` : undefined
       }
